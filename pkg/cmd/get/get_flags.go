@@ -111,6 +111,9 @@ func (f *PrintFlags) ToPrinter() (printers.ResourcePrinter, error) {
 	}
 
 	if p, err := f.CustomColumnsFlags.ToPrinter(outputFormat); !genericclioptions.IsNoCompatiblePrinterError(err) {
+		if err == nil && f.HumanReadableFlags.ColumnLabels != nil && len(*f.HumanReadableFlags.ColumnLabels) > 0 {
+			return nil, fmt.Errorf("--label-columns is not supported with custom-columns output")
+		}
 		return p, err
 	}
 
